@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bind Feishu Project"
+  short_description: "Bind a Feishu group to a local Codex project"
+  default_prompt: "Use $bind-feishu-project to bind a Feishu group chat to a local Codex project safely."

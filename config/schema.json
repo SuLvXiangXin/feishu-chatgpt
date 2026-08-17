@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": { "type": "number", "const": 1 },
+    "service": {
+      "default": {
+        "dataDir": "./data",
+        "logLevel": "info",
+        "maxGlobalConcurrency": 2,
+        "defaultTurnTimeoutSeconds": 900
+      },
+      "type": "object",
+      "properties": {
+        "dataDir": { "default": "./data", "type": "string", "minLength": 1 },
+        "logLevel": {
+          "default": "info",
+          "type": "string",
+          "enum": ["trace", "debug", "info", "warn", "error"]
+        },
+        "maxGlobalConcurrency": {
+          "default": 2,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "defaultTurnTimeoutSeconds": {
+          "default": 900,
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 86400
+        },
+        "configReloadSignal": { "type": "string", "minLength": 1 }
+      },
+      "required": [
+        "dataDir",
+        "logLevel",
+        "maxGlobalConcurrency",
+        "defaultTurnTimeoutSeconds"
+      ],
+      "additionalProperties": false
+    },
+    "codex": {
+      "default": {
+        "binary": "codex",
+        "transport": "stdio",
+        "defaultSandbox": "workspaceWrite",
+        "defaultApprovalPolicy": "never",
+        "allowFullAccess": false
+      },
+      "type": "object",
+      "properties": {
+        "binary": { "default": "codex", "type": "string", "minLength": 1 },
+        "transport": { "default": "stdio", "type": "string", "const": "stdio" },
+        "defaultSandbox": {
+          "default": "workspaceWrite",
+          "type": "string",
+          "enum": ["readOnly", "workspaceWrite"]
+        },
+        "defaultApprovalPolicy": {
+          "default": "never",
+          "type": "string",
+          "enum": ["never", "onRequest", "unlessTrusted"]
+        },
+        "allowFullAccess": {
+          "default": false,
+          "type": "boolean",
+          "const": false
+        },
+        "model": { "type": "string", "minLength": 1 },
+        "effort": { "type": "string", "minLength": 1 }
+      },
+      "required": [
+        "binary",
+        "transport",
+        "defaultSandbox",
+        "defaultApprovalPolicy",
+        "allowFullAccess"
+      ],
+      "additionalProperties": false
+    },
+    "bots": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "larkProfile": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "enabled": { "default": true, "type": "boolean" },
+          "defaultAllowedUsers": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^ou_[A-Za-z0-9][A-Za-z0-9_-]*$"
+            }
+          },
+          "routes": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "chatId": {
+                  "type": "string",
+                  "pattern": "^oc_[A-Za-z0-9][A-Za-z0-9_-]*$"
+                },
+                "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+                "projectPath": { "type": "string", "minLength": 1 },
+                "enabled": { "default": true, "type": "boolean" },
+                "allowedUsers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^ou_[A-Za-z0-9][A-Za-z0-9_-]*$"
+                  }
+                },
+                "sandbox": {
+                  "type": "string",
+                  "enum": ["readOnly", "workspaceWrite"]
+                },
+                "approvalPolicy": {
+                  "type": "string",
+                  "enum": ["never", "onRequest", "unlessTrusted"]
+                },
+                "requireMention": { "default": true, "type": "boolean" },
+                "turnTimeoutSeconds": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 86400
+                },
+                "skipGitRepoCheck": { "default": false, "type": "boolean" }
+              },
+              "required": [
+                "chatId",
+                "name",
+                "projectPath",
+                "enabled",
+                "requireMention"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "larkProfile",
+          "enabled",
+          "defaultAllowedUsers",
+          "routes"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["version", "service", "codex", "bots"],
+  "additionalProperties": false
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+data/
+config/bridge.yaml
+config/bridge.yaml.*
+config/*.local.yaml
+config/*.local.yaml.*
+config/*.local.yml
+config/*.local.yml.*
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+coverage/

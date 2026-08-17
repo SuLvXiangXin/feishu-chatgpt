@@ -1,0 +1,30 @@
+version: 1
+
+service:
+  dataDir: ./data
+  logLevel: info
+  maxGlobalConcurrency: 2
+  defaultTurnTimeoutSeconds: 900
+
+codex:
+  binary: codex
+  transport: stdio
+  defaultSandbox: workspaceWrite
+  defaultApprovalPolicy: never
+  allowFullAccess: false
+
+bots:
+  - id: main
+    larkProfile: codex-main
+    enabled: true
+    defaultAllowedUsers:
+      - ou_replace_with_your_open_id
+    routes:
+      - chatId: oc_replace_with_project_chat_id
+        name: example-project
+        projectPath: /absolute/path/to/example-project
+        enabled: true
+        sandbox: workspaceWrite
+        approvalPolicy: never
+        requireMention: true
+        turnTimeoutSeconds: 900
