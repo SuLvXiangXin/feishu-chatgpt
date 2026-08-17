@@ -5,7 +5,7 @@
   "type": "module",
   "description": "A local bridge from Feishu bot chats to persisted Codex project threads.",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.13"
   },
   "bin": {
     "feishu-codex": "./dist/src/cli/index.js"

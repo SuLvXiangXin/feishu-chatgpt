@@ -24,7 +24,7 @@
 - macOS：[从零连接手机飞书与本机 Codex](./docs/getting-started.md)。
 - Windows 原生：[从 clone 到手机飞书可用](./docs/windows.md)，包含安装 Git/Node/Codex/lark-cli 的全部流程。
 
-要求 Node.js 22.12 或更高版本、`lark-cli` 和 Codex CLI。完成飞书 App/profile 准备后，在本仓库执行：
+要求 Node.js 22.13 或更高版本、`lark-cli` 和 Codex CLI。完成飞书 App/profile 准备后，在本仓库执行：
 
 ```bash
 npm install

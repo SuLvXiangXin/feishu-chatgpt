@@ -2,13 +2,13 @@
 
 ## 本机静态与自动化验证（2026-08-17）
 
-| 组件       | 本机版本 | 结果                                         |
-| ---------- | -------: | -------------------------------------------- |
-| Node.js    |   25.8.0 | 通过；项目最低要求 22.12                     |
-| npm        |  11.11.0 | 通过                                         |
-| lark-cli   |   1.0.87 | CLI、事件 schema、profile 与服务启动检查通过 |
-| Codex CLI  |  0.147.0 | App Server 临时只读 turn 实测通过            |
-| TypeScript |    5.9.x | strict typecheck 与 build 通过               |
+| 组件       | 本机版本 | 结果                                               |
+| ---------- | -------: | -------------------------------------------------- |
+| Node.js    |   25.8.0 | 通过；项目最低要求 22.13（原生提供 `node:sqlite`） |
+| npm        |  11.11.0 | 通过                                               |
+| lark-cli   |   1.0.87 | CLI、事件 schema、profile 与服务启动检查通过       |
+| Codex CLI  |  0.147.0 | App Server 临时只读 turn 实测通过                  |
+| TypeScript |    5.9.x | strict typecheck 与 build 通过                     |
 
 自动化覆盖配置、路径安全、SQLite 迁移/去重、飞书 NDJSON/CLI、Codex JSON-RPC、thread/turn/审批、中断、回复分段、队列、PID 和 launchd 渲染。单元测试不连接真实飞书或真实 Codex。
 

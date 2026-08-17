@@ -6,7 +6,7 @@
 
 ## 1. 安装本机依赖
 
-需要 macOS、Node.js 22.12 或更高版本、`lark-cli` 和 Codex CLI。
+需要 macOS、Node.js 22.13 或更高版本、`lark-cli` 和 Codex CLI。
 
 ```bash
 npm install -g @larksuite/cli

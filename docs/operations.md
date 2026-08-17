@@ -2,7 +2,7 @@
 
 ## 1. 首次准备
 
-1. 安装 Node.js 22.12+、`lark-cli` 和 Codex CLI。首次部署的完整可复制流程见 [getting-started.md](./getting-started.md)。
+1. 安装 Node.js 22.13+、`lark-cli` 和 Codex CLI。首次部署的完整可复制流程见 [getting-started.md](./getting-started.md)。
 2. 配置 Codex 认证：OpenAI 认证可执行 `codex login`；自定义 provider 可配置 `env_key` 并向桥接进程提供对应环境变量；无需认证的本地 provider 不需要登录。执行 `doctor --deep`，以一次真实的临时只读 turn 为准。
 3. 在飞书开放平台准备机器人应用，开启机器人能力和 `im.message.receive_v1` 长连接事件，并授予收取群消息、读取消息资源、读取机器人所在群、表情回复及回复消息所需权限。不要求 `@` 时还必须允许机器人接收群聊中的全部消息；修改后重新发布应用版本。
 4. 使用 `lark-cli config init --name codex-main` 创建命名 profile。若非交互设置 Secret，只通过 `--app-secret-stdin` 从标准输入传入，绝不放在命令参数或 YAML 中。

@@ -2,7 +2,7 @@
 
 本指南使用 Windows 原生 PowerShell，不要求 WSL。完成后，飞书消息会通过长连接到达 Windows 电脑，桥接服务调用同一用户下的 Codex CLI，并把结果回复到手机飞书。
 
-推荐环境：Windows 11、PowerShell 7 或系统 PowerShell、Git、Node.js 22.12+。后台服务通过当前用户的 Windows 任务计划程序运行，不开放任何入站端口。
+推荐环境：Windows 11、PowerShell 7 或系统 PowerShell、Git、Node.js 22.13+。后台服务通过当前用户的 Windows 任务计划程序运行，不开放任何入站端口。
 
 ## 1. 安装 Windows 基础环境
 
@@ -27,7 +27,7 @@ node --version
 npm --version
 ```
 
-Node.js 必须为 `22.12.0` 或更高。如果 PowerShell 提示 `npm.ps1 cannot be loaded`，只为当前用户调整执行策略：
+Node.js 必须为 `22.13.0` 或更高。如果 PowerShell 提示 `npm.ps1 cannot be loaded`，只为当前用户调整执行策略：
 
 ```powershell
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
