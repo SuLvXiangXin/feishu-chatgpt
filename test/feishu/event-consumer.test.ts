@@ -13,9 +13,11 @@ class FakeEventProcess extends EventEmitter {
   public readonly stdout = new PassThrough();
   public readonly stderr = new PassThrough();
   public readonly signals: (NodeJS.Signals | number | undefined)[] = [];
+  public onKill?: (signal: NodeJS.Signals | number | undefined) => void;
 
   public kill(signal?: NodeJS.Signals | number): boolean {
     this.signals.push(signal);
+    this.onKill?.(signal);
     return true;
   }
 
@@ -186,10 +188,10 @@ describe("LarkEventConsumer", () => {
     );
     await starting;
 
+    test.process.onKill = () => test.process.close(0, "SIGTERM");
     const stopping = consumer.stop();
-    await new Promise((resolve) => setTimeout(resolve, 10));
+    await stopping;
     expect(test.process.signals).toEqual(["SIGTERM"]);
-    test.process.close(0, "SIGTERM");
     await expect(stopping).resolves.toMatchObject({ expected: true });
   });
 });
